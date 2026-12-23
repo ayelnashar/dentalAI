@@ -1,0 +1,15 @@
+backbone,technique,learning_rate,adcd_macro_mean,adcd_macro_sd,impacted,caries,periapical,gain,gain_ci_lo,gain_ci_hi,kept_head_macro,fixed_envelope_macro,dentex_before,dentex_after,seeds_within_tolerance,seeds
+Dental ViT-L,"Full trunk, no forgetting control",1e-5,0.917,0.018,0.901,0.916,0.935,0.129,0.114,0.141,0.946,0.944,0.883,0.889,3,3
+Dental ViT-L,"LoRA, source head + rehearsal",1e-5,0.798,0.030,0.857,0.789,0.748,0.009,0.007,0.012,0.816,0.789,0.883,0.884,3,3
+Dental ViT-L,"Adapter, source head + rehearsal",1e-5,0.798,0.030,0.856,0.790,0.747,0.009,0.007,0.012,0.820,0.790,0.883,0.883,3,3
+Dental ViT-L,"LoRA, source head",1e-4,0.838,0.026,0.865,0.842,0.807,0.049,0.044,0.055,0.885,0.844,0.883,0.890,3,3
+Dental ViT-L,"Adapter, source head",1e-4,0.874,0.023,0.878,0.876,0.867,0.085,0.076,0.093,0.916,0.896,0.883,0.889,3,3
+Dental ViT-L,"LoRA, source head + rehearsal",1e-4,0.865,0.022,0.870,0.878,0.847,0.076,0.068,0.084,0.907,0.874,0.883,0.892,3,3
+Dental ViT-L,"Adapter, source head + rehearsal",1e-4,0.900,0.026,0.881,0.914,0.905,0.111,0.100,0.122,0.923,0.911,0.883,0.891,3,3
+DINOv3,"Full trunk, no forgetting control",1e-5,0.805,0.045,0.882,0.871,0.660,0.065,0.052,0.077,0.928,0.924,0.885,0.897,3,3
+DINOv3,"LoRA, source head + rehearsal",1e-5,0.740,0.035,0.839,0.764,0.618,0.001,-0.001,0.003,0.726,0.736,0.885,0.883,3,3
+DINOv3,"Adapter, source head + rehearsal",1e-5,0.760,0.053,0.853,0.791,0.635,0.020,0.010,0.029,0.854,0.790,0.885,0.887,3,3
+DINOv3,"LoRA, source head",1e-4,0.757,0.039,0.843,0.791,0.637,0.018,0.013,0.023,0.815,0.765,0.885,0.884,3,3
+DINOv3,"Adapter, source head",1e-4,0.810,0.022,0.893,0.831,0.707,0.071,0.056,0.085,0.936,0.931,0.885,0.892,3,3
+DINOv3,"LoRA, source head + rehearsal",1e-4,0.767,0.047,0.849,0.804,0.649,0.028,0.021,0.035,0.867,0.808,0.885,0.891,3,3
+DINOv3,"Adapter, source head + rehearsal",1e-4,0.867,0.015,0.889,0.870,0.843,0.128,0.112,0.143,0.935,0.929,0.885,0.897,3,3

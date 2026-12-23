@@ -10,8 +10,8 @@ The notebook writes everything to `$RESULTS_DIR/v5_harmonized_tooth_context/`. T
 | Table 2, ladder on the Dental ViT-L | `E5_table_B.csv`, `E5_table_C.csv` (per seed: `B_frozen_ladder.json`, `C_live_trunk.json`) |
 | Table 3, ladder on DINOv3 and BiomedCLIP | same files as Table 2 |
 | Table 4, per-condition AUROC with intervals | `E1_auroc_ci.csv`, `E2_paired_diff.csv` |
-| Table 5, control runs | `R2_controls.json` from `control_experiments.ipynb` |
-| Table 6, reduced training positives | `R1_matched_positives.json` from `control_experiments.ipynb` |
+| Table 5, control runs | `table5_control_runs.csv` (values as reported in the paper; the notebook `control_experiments.ipynb` writes the per-seed file `R2_controls.json`) |
+| Table 6, reduced training positives | `table6_reduced_positives.csv` (values as reported in the paper; the notebook `control_experiments.ipynb` writes the per-seed file `R1_matched_positives.json`) |
 | Table 7, two-center regimes | `D1_joint_budgets.json`, `E5_table_D1.csv` |
 | Table 8, transfer gap | `D2_ctt.csv` |
 | Figures 3 to 9 | `nums.json`, drawn by `analysis/make_figures.py` |

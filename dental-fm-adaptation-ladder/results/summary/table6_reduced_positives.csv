@@ -1,0 +1,4 @@
+backbone,impacted_all,impacted_reduced_mean,impacted_reduced_sd,caries_all,caries_reduced_mean,caries_reduced_sd,periapical_all,dentex_impacted_all,dentex_impacted_reduced,dentex_caries_all,dentex_caries_reduced
+Dental ViT-L,0.855,0.853,0.032,0.783,0.785,0.033,0.745,0.992,0.986,0.933,0.924
+DINOv3,0.839,0.834,0.040,0.762,0.722,0.057,0.612,0.987,0.984,0.930,0.913
+BiomedCLIP,0.745,0.724,0.056,0.621,0.585,0.056,0.609,0.984,0.979,0.915,0.906

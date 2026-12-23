@@ -70,8 +70,8 @@ else: plt.close(fig); print("Figure 2 skipped (Figure_crop_examples.png not foun
 # ---------------- Fig 3: target AUROC versus source change, one panel per backbone ----------------
 TOL = 0.02; XL = -0.05
 fig, axs = plt.subplots(3, 1, figsize=(3.5, 7.4), sharex=True, sharey=True)
-LABS = {"dental_vitl": {"source_only": (0.006, 0.772), "R1_head": (-0.0465, 0.895), "full_rehearsal": (0.006, 0.955), "full_ewc": (-0.040, 0.945),
-                        "full_featanchor": (0.010, 0.889), "adapter": (0.012, 0.842), "E_linear_replay": (-0.046, 0.858), "lora": (0.012, 0.812)},
+LABS = {"dental_vitl": {"source_only": (0.006, 0.772), "R1_head": (-0.0465, 0.895), "full_rehearsal": (0.006, 0.955), "full_ewc": (0.010, 0.889),
+                        "full_featanchor": (-0.040, 0.945), "adapter": (0.012, 0.842), "E_linear_replay": (-0.046, 0.858), "lora": (0.012, 0.812)},
         "dinov3": {"source_only": (-0.046, 0.752), "R1_head": (-0.0465, 0.880), "full_rehearsal": (-0.012, 0.935), "full_ewc": (0.0135, 0.835),
                    "full_featanchor": (0.0135, 0.785), "adapter": (0.010, 0.697), "E_lowrank_r8": (-0.046, 0.712)},
         "biomedclip": {"source_only": (0.004, 0.676), "R1_head": (-0.0465, 0.890), "E_lowrank_r8": (-0.046, 0.598)}}
@@ -94,7 +94,7 @@ for A, bb, pl in zip(axs, ["dental_vitl", "dinov3", "biomedclip"], "abc"):
     for t, x, y in pts:
         if t in LABS[bb]:
             tx, ty = LABS[bb][t]; txt = SHORT[t]
-            if t == "R1_head": txt = f"Head re-fit (change {x:+.2f})"
+            if t == "R1_head": txt = f"Head re-fit (change {x:+.2f})".replace("-0.", "\u22120.")
             A.annotate(txt, (max(x, XL), y), xytext=(tx, ty), fontsize=6.0, color=INK2,
                        arrowprops=dict(arrowstyle="-", color="#b5b4ae", lw=0.5, shrinkA=0, shrinkB=3))
     A.set_title(f"({pl}) {BBL[bb]}", loc="left"); A.set_xlim(XL, 0.035); A.set_xticks([-0.04, -0.02, 0.0, 0.02]); A.grid(True, axis="y")
@@ -188,7 +188,7 @@ h = [Line2D([], [], marker="o", color=INK2, ls="", ms=5, label="Source-fitted en
 fig.legend(handles=h, loc="lower center", ncol=2, frameon=False, bbox_to_anchor=(0.5, -0.02))
 fig.subplots_adjust(hspace=0.2, bottom=0.17); save(fig, "Fig4_cost_controls")
 
-# ---------------- Fig 7: transferability ratio (two directions, stacked) ----------------
+# ---------------- Fig 7: transfer-gap ratio (two directions, stacked) ----------------
 fig, axs = plt.subplots(2, 1, figsize=(3.5, 5.6), sharex=True)
 for A, d, title in zip(axs, ["D2A", "A2D"], ["(a) DENTEX to ADCD", "(b) ADCD to DENTEX"]):
     ylab = []
@@ -198,11 +198,10 @@ for A, d, title in zip(axs, ["D2A", "A2D"], ["(a) DENTEX to ADCD", "(b) ADCD to 
             A.plot([v["ci_lo_mean"], v["ci_hi_mean"]], [y, y], color=CCOL[j], lw=1.0, clip_on=True)
             A.plot(v["R"][0], y, "o", ms=4.5, color=CCOL[j], mec="white", mew=0.5)
             ylab.append((y, f"{BBL[bb]}  {CLAB[j]}"))
-    A.axvline(0.5, color=MUTED, ls="--", lw=0.8); A.axvline(0, color="#d0cfca", lw=0.6)
+    A.axvline(0, color="#d0cfca", lw=0.6)
     A.set_title(title, loc="left"); A.grid(True, axis="x"); A.set_xlim(-0.6, 1.1)
     A.set_yticks([y for y, _ in ylab]); A.set_yticklabels([l for _, l in ylab], fontsize=6.3); A.set_ylim(9.9, -0.8)
-    A.text(0.52, -0.25, "ρ = 0.5", fontsize=6.3, color=INK2)
-axs[-1].set_xlabel("Transferability ratio R (development partition, 256 labels)")
+axs[-1].set_xlabel("Transfer-gap ratio R (development partition, 256 labels)")
 fig.subplots_adjust(hspace=0.2); save(fig, "Fig7_transferability")
 
 # ---------------- Fig 8: gate acceptance by condition ----------------

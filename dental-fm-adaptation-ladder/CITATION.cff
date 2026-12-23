@@ -1,0 +1,49 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the paper below."
+title: "Adaptation Ladder for Dental Foundation Models Under Source-Preservation Constraints"
+type: software
+license: MIT
+authors:
+  - family-names: Elnashar
+    given-names: Ayman
+  - family-names: Elnashar
+    given-names: Norsin
+  - family-names: Al-Emam
+    given-names: Ahmed
+  - family-names: Elgazzar
+    given-names: Khalid
+  - family-names: Seyam
+    given-names: Ahmed
+  - family-names: Moussa
+    given-names: Sherif
+preferred-citation:
+  type: article
+  title: "An Adaptation Ladder for Dental Foundation Models Under Source-Preservation Constraints: Transfer from DENTEX to ADCD"
+  authors:
+    - family-names: Elnashar
+      given-names: Ayman
+    - family-names: Elnashar
+      given-names: Norsin
+    - family-names: Al-Emam
+      given-names: Ahmed
+    - family-names: Elgazzar
+      given-names: Khalid
+    - family-names: Seyam
+      given-names: Ahmed
+    - family-names: Moussa
+      given-names: Sherif
+  year: 2026
+  notes: "Manuscript under review."
+references:
+  - type: article
+    title: "A safety envelope for foundation-model dental diagnosis: Bounded-deviation guarantees and cross-center refusal"
+    authors:
+      - family-names: Elnashar
+        given-names: Ayman
+      - family-names: Elnashar
+        given-names: Norsin
+      - family-names: Elemam
+        given-names: A.
+    year: 2026
+    doi: 10.21203/rs.3.rs-10255012/v1
+    notes: "Research Square preprint."
